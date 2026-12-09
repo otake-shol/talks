@@ -97,7 +97,7 @@ export function stripNotes(html) {
  */
 export function listLocalAssets(html) {
   const paths = new Set();
-  for (const [, , path] of html.matchAll(/\b(src|href)="([^"]+)"/g)) {
+  for (const [, , path] of html.matchAll(/\b(src|href|poster)="([^"]+)"/g)) {
     if (/^([a-z][a-z0-9+.-]*:|#|\/\/|\/)/i.test(path)) continue;
     paths.add(decodeURI(path.split(/[?#]/)[0]));
   }

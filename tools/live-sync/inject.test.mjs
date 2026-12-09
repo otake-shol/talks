@@ -50,6 +50,11 @@ test("listLocalAssets: 相対パスの画像だけを重複なしで返す", () 
   assert.deepEqual(listLocalAssets(html), ["assets/a.png", "assets/b c.png"]);
 });
 
+test("listLocalAssets: 動画と表紙の静止画（poster）も返す", () => {
+  const html = '<video src="assets/demo.mp4" poster="assets/demo-poster.png" controls></video>';
+  assert.deepEqual(listLocalAssets(html), ["assets/demo.mp4", "assets/demo-poster.png"]);
+});
+
 test("parseGlossary: 見出しを用語と別名、次の見出しまでを解説として読む", () => {
   const md = "# 用語集\n\nメモ\n\n## effort | エフォート\nどれだけ考えるか\nを決める設定。\n\n## CLI\n文字で操作する画面。\n";
   assert.deepEqual(parseGlossary(md), [
